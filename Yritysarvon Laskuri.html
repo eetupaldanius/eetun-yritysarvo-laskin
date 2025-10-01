@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yritysarvon Laskuri - GoExit</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Helvetica Neue', Arial, sans-serif;
+background-image: url('https://goexit.fi/wp-content/uploads/2024/02/kuva3.jpg');
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+min-height: 100vh;
+padding: 0;
+}
+
+.header-bar {
+background: #1a2f3a;
+padding: 20px 0;
+box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.header-content {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 0;
+font-size: 32px;
+font-weight: 700;
+}
+
+.logo-go {
+color: #00FF66;
+}
+
+.logo-exit {
+color: white;
+}
+
+.header-cta {
+background: #00FF66;
+color: #1a2f3a;
+padding: 12px 24px;
+border-radius: 25px;
+font-weight: 700;
+text-decoration: none;
+font-size: 14px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+transition: all 0.3s;
+}
+
+.header-cta:hover {
+background: #00DD55;
+transform: scale(1.05);
+}
+
+.main-content {
+max-width: 900px;
+margin: 40px auto;
+padding: 0 20px;
+}
+
+.hero-section {
+background: white;
+border-radius: 12px;
+padding: 50px 40px;
+margin-bottom: 30px;
+box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+text-align: center;
+}
+
+.hero-tag {
+color: #00FF66;
+font-size: 14px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 15px;
+}
+
+.hero-section h1 {
+color: #1a2f3a;
+font-size: 42px;
+margin-bottom: 20px;
+font-weight: 800;
+}
+
+.hero-section p {
+color: #5a6f7a;
+font-size: 18px;
+line-height: 1.6;
+}
+
+.container {
+background: white;
+border-radius: 12px;
+box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+padding: 40px;
+}
+
+.progress-bar {
+width: 100%;
+height: 8px;
+background: #e8ecef;
+border-radius: 10px;
+margin-bottom: 40px;
+overflow: hidden;
+}
+
+.progress-fill {
+height: 100%;
+background: #00FF66;
+width: 0%;
+transition: width 0.4s ease;
+}
+
+.section {
+display: none;
+animation: fadeIn 0.4s ease;
+}
+
+.section.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.form-group {
+margin-bottom: 28px;
+}
+
+label {
+display: block;
+color: #1a2f3a;
+font-weight: 600;
+margin-bottom: 10px;
+font-size: 15px;
+}
+
+input, select, textarea {
+width: 100%;
+padding: 14px 16px;
+border: 2px solid #d4dce3;
+border-radius: 8px;
+font-size: 15px;
+transition: all 0.3s;
+font-family: inherit;
+background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+outline: none;
+border-color: #00FF66;
+box-shadow: 0 0 0 3px rgba(0, 255, 102, 0.1);
+}
+
+.input-hint {
+font-size: 13px;
+color: #7a8b99;
+margin-top: 6px;
+line-height: 1.5;
+}
+
+.radio-group {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.radio-option {
+display: flex;
+align-items: flex-start;
+padding: 20px;
+border: 2px solid #d4dce3;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.3s;
+background: white;
+}
+
+.radio-option:hover {
+border-color: #00FF66;
+background: #f0fff5;
+}
+
+.radio-option input[type="radio"] {
+width: auto;
+margin-right: 14px;
+margin-top: 3px;
+cursor: pointer;
+accent-color: #00FF66;
+}
+
+.radio-option.selected {
+border-color: #00FF66;
+background: #f0fff5;
+}
+
+.option-content {
+flex: 1;
+}
+
+.option-title {
+font-weight: 600;
+color: #1a2f3a;
+margin-bottom: 6px;
+font-size: 16px;
+}
+
+.option-description {
+font-size: 14px;
+color: #5a6f7a;
+line-height: 1.5;
+}
+
+.btn {
+width: 100%;
+padding: 16px;
+background: #00FF66;
+color: #1a2f3a;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.3s;
+margin-top: 10px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+
+.btn:hover {
+background: #00DD55;
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(0, 255, 102, 0.4);
+}
+
+.btn:active {
+transform: translateY(0);
+}
+
+.btn-secondary {
+background: #e8ecef;
+color: #5a6f7a;
+}
+
+.btn-secondary:hover {
+background: #d4dce3;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-group {
+display: flex;
+gap: 12px;
+margin-top: 20px;
+}
+
+.btn-group button {
+flex: 1;
+}
+
+.result {
+display: none;
+}
+
+.result.show {
+display: block;
+animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+from {
+opacity: 0;
+transform: translateY(20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.result-header {
+text-align: center;
+padding: 60px 40px;
+background: linear-gradient(135deg, #1a2f3a 0%, #2a4f5a 100%);
+border-radius: 12px;
+margin-bottom: 30px;
+color: white;
+position: relative;
+overflow: hidden;
+}
+
+.result-header::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(circle at top right, rgba(0, 255, 102, 0.1), transparent);
+}
+
+.result-header-content {
+position: relative;
+z-index: 1;
+}
+
+.result-header h2 {
+margin-bottom: 15px;
+font-size: 24px;
+font-weight: 600;
+color: white;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.valuation-amount {
+font-size: 64px;
+font-weight: 800;
+margin: 25px 0;
+color: #00FF66;
+text-shadow: 0 0 30px rgba(0, 255, 102, 0.3);
+}
+
+.result-company {
+color: #b8d4e6;
+font-size: 18px;
+margin-top: 15px;
+}
+
+.breakdown {
+background: white;
+padding: 35px;
+border-radius: 12px;
+border: 2px solid #e8ecef;
+margin-bottom: 20px;
+}
+
+.breakdown h3 {
+color: #1a2f3a;
+margin-bottom: 25px;
+font-size: 22px;
+font-weight: 700;
+padding-bottom: 15px;
+border-bottom: 3px solid #00FF66;
+}
+
+.breakdown-row {
+display: flex;
+justify-content: space-between;
+padding: 14px 0;
+border-bottom: 1px solid #f0f3f5;
+}
+
+.breakdown-row:last-child {
+border-bottom: none;
+margin-top: 15px;
+padding-top: 20px;
+border-top: 3px solid #1a2f3a;
+font-weight: 700;
+font-size: 18px;
+}
+
+.breakdown-label {
+color: #5a6f7a;
+font-weight: 500;
+}
+
+.breakdown-value {
+color: #1a2f3a;
+font-weight: 700;
+}
+
+.breakdown-row.highlight .breakdown-label,
+.breakdown-row.highlight .breakdown-value {
+color: #00FF66;
+}
+
+.disclaimer {
+margin-top: 25px;
+padding: 20px;
+background: #fff8e6;
+border-left: 4px solid #ffb800;
+border-radius: 8px;
+font-size: 14px;
+color: #7a6400;
+line-height: 1.6;
+}
+
+.disclaimer strong {
+color: #5a4800;
+}
+
+.cta-button {
+margin-top: 25px;
+padding: 18px 30px;
+background: #00FF66;
+color: #1a2f3a;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.3s;
+width: 100%;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.cta-button:hover {
+background: #00DD55;
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(0, 255, 102, 0.4);
+}
+
+.section-title {
+font-size: 26px;
+color: #1a2f3a;
+margin-bottom: 25px;
+font-weight: 700;
+}
+
+.footer {
+background: #1a2f3a;
+color: white;
+padding: 40px 0;
+margin-top: 60px;
+text-align: center;
+}
+
+.footer p {
+color: #94b8d0;
+font-size: 14px;
+}
+
+.footer-logo {
+margin-bottom: 20px;
+}
+
+.footer-logo .logo-go {
+color: #00FF66;
+font-size: 28px;
+font-weight: 700;
+}
+
+.footer-logo .logo-exit {
+color: white;
+font-size: 28px;
+font-weight: 700;
+}
+
+@media (max-width: 768px) {
+.container {
+padding: 25px;
+}
+
+.hero-section {
+padding: 35px 25px;
+}
+
+.hero-section h1 {
+font-size: 32px;
+}
+
+.valuation-amount {
+font-size: 48px;
+}
+
+.btn-group {
+flex-direction: column;
+}
+
+.header-cta {
+padding: 10px 18px;
+font-size: 12px;
+}
+}
+</style>
+</head>
+<body>
+<div class="header-bar">
+<div class="header-content">
+<div class="logo">
+    <img src="https://goexit.fi/wp-content/uploads/2024/01/GoExit_logo.png" alt="GoExit" style="height: 40px;">
+</div>
+<a href="https://goexit.fi" class="header-cta">Varaa Exit Keskustelu</a>
+</div>
+</div>
+
+<div class="main-content">
+<div class="hero-section">
+<div class="hero-tag">Ilmainen Arvio</div>
+<h1>Yritysarvon Laskuri</h1>
+<p>Selvitä yrityksesi arvo muutamassa minuutissa!</p>
+</div>
+
+<div class="container">
+<div class="progress-bar">
+<div class="progress-fill" id="progressBar"></div>
+</div>
+
+<!-- Section 1: Basic Information -->
+<div class="section active" id="section1">
+<h2 class="section-title">Perustiedot</h2>
+
+<div class="form-group">
+<label for="companyName">Yrityksen Nimi</label>
+<input type="text" id="companyName" required placeholder="esim. Oy Esimerkki Ab">
+</div>
+
+<div class="form-group">
+<label for="annualRevenue">Vuosiliikevaihto (€)</label>
+<input type="number" id="annualRevenue" min="0" step="1000" required placeholder="esim. 500000">
+<div class="input-hint">Syötä yrityksesi vuotuinen kokonaisliikevaihto euroina</div>
+</div>
+
+<button class="btn" onclick="goToSection(2)">Seuraava →</button>
+</div>
+
+<!-- Section 2: Business Model -->
+<div class="section" id="section2">
+<h2 class="section-title">Liiketoimintamalli</h2>
+
+<div class="form-group">
+<label>Mikä kuvaa parhaiten liiketoimintamalliasi?</label>
+<div class="radio-group">
+<label class="radio-option" onclick="selectBusinessModel('project')">
+<input type="radio" name="businessModel" value="project">
+<div class="option-content">
+<div class="option-title">Projektipohjainen</div>
+<div class="option-description">Liikevaihto riippuu yksittäisistä projekteista. Vähemmän ennustettavaa kassavirtaa. Esimerkkejä: Rakentaminen, konsultointi, räätälöity kehitys.</div>
+</div>
+</label>
+
+<label class="radio-option" onclick="selectBusinessModel('recurring')">
+<input type="radio" name="businessModel" value="recurring">
+<div class="option-content">
+<div class="option-title">Toistuva Liikevaihto</div>
+<div class="option-description">Säännölliset, ennustettavat kassavirrat. Tilauspohjaiset tai toistuvat asiakkaat. Esimerkkejä: Palvelusopimukset, jäsenyydet, vakiintunut asiakaskunta.</div>
+</div>
+</label>
+
+<label class="radio-option" onclick="selectBusinessModel('automated')">
+<input type="radio" name="businessModel" value="automated">
+<div class="option-content">
+<div class="option-title">Automatisoitu/Skaalautuva</div>
+<div class="option-description">Minimaaliset marginaalikustannukset per asiakas. Helposti skaalautuva ohjelmisto/teknologia. Esimerkkejä: SaaS, ohjelmistotuotteet, alustayritykset.</div>
+</div>
+</label>
+</div>
+</div>
+
+<div class="btn-group">
+<button class="btn btn-secondary" onclick="goToSection(1)">← Takaisin</button>
+<button class="btn" onclick="goToSection(3)">Seuraava →</button>
+</div>
+</div>
+
+<!-- Section 3: Clarifying Questions for Project-based -->
+<div class="section" id="section3-project">
+<h2 class="section-title">Projektiliiketoiminnan Tiedot</h2>
+
+<div class="form-group">
+<label for="repeatClients">Mikä prosentti liikevaihdostasi tulee toistuvista asiakkaista?</label>
+<input type="number" id="repeatClients" min="0" max="100" step="5" placeholder="esim. 60">
+<div class="input-hint">Korkeampi prosentti osoittaa enemmän vakautta (0-100%)</div>
+</div>
+
+<div class="form-group">
+<label for="avgProjectValue">Keskimääräinen projektin sopimusarvo (€)</label>
+<input type="number" id="avgProjectValue" min="0" step="1000" placeholder="esim. 50000">
+<div class="input-hint">Suuremmat sopimukset tyypillisesti osoittavat enemmän vakautta</div>
+</div>
+
+<div class="btn-group">
+<button class="btn btn-secondary" onclick="goToSection(2)">← Takaisin</button>
+<button class="btn" onclick="goToSection(4)">Seuraava →</button>
+</div>
+</div>
+
+<!-- Section 3: Clarifying Questions for Recurring -->
+<div class="section" id="section3-recurring">
+<h2 class="section-title">Toistuvan Liikevaihdon Tiedot</h2>
+
+<div class="form-group">
+<label for="recurringPercent">Mikä prosentti liikevaihdosta on toistuvaa/sopimuspohjaista?</label>
+<input type="number" id="recurringPercent" min="0" max="100" step="5" placeholder="esim. 80">
+<div class="input-hint">(0-100%)</div>
+</div>
+
+<div class="form-group">
+<label for="retentionRate">Asiakaspysyvyysaste (%)</label>
+<input type="number" id="retentionRate" min="0" max="100" step="5" placeholder="esim. 85">
+<div class="input-hint">Kuinka moni prosentti asiakkaista uusii/pysyy kanssasi? (0-100%)</div>
+</div>
+
+<div class="btn-group">
+<button class="btn btn-secondary" onclick="goToSection(2)">← Takaisin</button>
+<button class="btn" onclick="goToSection(4)">Seuraava →</button>
+</div>
+</div>
+
+<!-- Section 3: Clarifying Questions for Automated -->
+<div class="section" id="section3-automated">
+<h2 class="section-title">Automatisoitu/SaaS Liiketoiminnan Tiedot</h2>
+
+<div class="form-group">
+<label for="ltvcac">Asiakkaan Elinkaaren Arvo vs. Hankintakustannus Suhde</label>
+<input type="number" id="ltvcac" min="0" step="0.1" placeholder="esim. 3.5">
+<div class="input-hint">LTV:CAC suhde (esim. 3:1 olisi 3)</div>
+</div>
+
+<div class="form-group">
+<label for="subscriptionPercent">Prosentti liikevaihdosta joka on toistuvaa/tilauspohjaista (%)</label>
+<input type="number" id="subscriptionPercent" min="0" max="100" step="5" placeholder="esim. 90">
+<div class="input-hint">(0-100%)</div>
+</div>
+
+<div class="btn-group">
+<button class="btn btn-secondary" onclick="goToSection(2)">← Takaisin</button>
+<button class="btn" onclick="goToSection(4)">Seuraava →</button>
+</div>
+</div>
+
+<!-- Section 4: Assets & Debt -->
+<div class="section" id="section4">
+<h2 class="section-title">Yrityksen Varat & Velat</h2>
+
+<div class="form-group">
+<label for="totalAssets">Varat Yhteensä (€)</label>
+<input type="number" id="totalAssets" min="0" step="1000" required placeholder="esim. 200000">
+<div class="input-hint">Sisällytä kaikki yrityksen varat: laitteet, kiinteistöt, varasto, käteinen, saamiset jne.</div>
+</div>
+
+<div class="form-group">
+<label for="totalDebt">Velat Yhteensä (€)</label>
+<input type="number" id="totalDebt" min="0" step="1000" required placeholder="esim. 50000">
+<div class="input-hint">Kaikki maksamattomat lainat, ostovelat ja muut velat</div>
+</div>
+
+<div class="form-group">
+<label>Nettovarallisuus (Lasketaan Automaattisesti)</label>
+<input type="text" id="netAssets" readonly style="background: #f5f7fa; color: #5a6f7a; font-weight: 600;">
+<div class="input-hint"></div>
+</div>
+
+<div class="btn-group">
+<button class="btn btn-secondary" onclick="goToSection(2)">← Takaisin</button>
+<button class="btn" onclick="goToSection(5)">Seuraava →</button>
+</div>
+</div>
+
+<!-- Section 5: Goodwill -->
+<div class="section" id="section5">
+<h2 class="section-title">Liikearvon Arviointi</h2>
+
+<div class="form-group">
+<label for="goodwill">Arvioitu Liikearvo (€)</label>
+<input type="number" id="goodwill" min="0" step="1000" placeholder="0">
+<div class="input-hint" style="margin-top: 12px; line-height: 1.6;">
+<strong>Liikearvo edustaa aineetonta arvoa kuten:</strong><br>
+• Brändin tunnettavuus ja maine<br>
+• Asiakassuhteet ja -uskollisuus<br>
+• Omistusoikeus, immateriaalioikeus, tekijänoikeus ja patentit<br>
+• Markkina-asema ja kilpailuedut<br>
+<br>
+Syötä arviosi tai jätä nollaan jos ei tiedossa.
+</div>
+</div>
+
+<div class="btn-group">
+<button class="btn btn-secondary" onclick="goToSection(4)">← Takaisin</button>
+<button class="btn" onclick="calculateValuation()">Laske Yritysarvo ✓</button>
+</div>
+</div>
+
+<!-- Results Section -->
+<div class="result" id="result">
+<div class="result-header">
+<div class="result-header-content">
+<h2>Arvioitu Yritysarvo</h2>
+<div class="valuation-amount" id="valuationAmount">€0</div>
+<p class="result-company" id="resultCompany"></p>
+</div>
+</div>
+
+<div class="breakdown">
+<h3>Arvonmäärityksen Erittely</h3>
+<div class="breakdown-row">
+<span class="breakdown-label">Vuosiliikevaihto:</span>
+<span class="breakdown-value" id="resultRevenue"></span>
+</div>
+<div class="breakdown-row">
+<span class="breakdown-label">Liiketoimintamalli:</span>
+<span class="breakdown-value" id="resultModel"></span>
+</div>
+<div class="breakdown-row">
+<span class="breakdown-label">Käytetty Liikevaihtokerroin:</span>
+<span class="breakdown-value" id="resultMultiple"></span>
+</div>
+<div class="breakdown-row">
+<span class="breakdown-label">Liikevaihtopohjainen Arvio:</span>
+<span class="breakdown-value" id="resultRevenueVal"></span>
+</div>
+<div class="breakdown-row" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e8ecef;">
+<span class="breakdown-label">Varat Yhteensä:</span>
+<span class="breakdown-value" id="resultAssets"></span>
+</div>
+<div class="breakdown-row">
+<span class="breakdown-label">Velat Yhteensä:</span>
+<span class="breakdown-value" id="resultDebt"></span>
+</div>
+<div class="breakdown-row">
+<span class="breakdown-label">Nettovarallisuus (Substanssi):</span>
+<span class="breakdown-value" id="resultNetAssets"></span>
+</div>
+<div class="breakdown-row" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e8ecef;">
+<span class="breakdown-label">Arvioitu Liikearvo:</span>
+<span class="breakdown-value" id="resultGoodwill"></span>
+</div>
+<div class="breakdown-row highlight">
+<span class="breakdown-label">Yritysarvo Yhteensä:</span>
+<span class="breakdown-value" id="resultTotal"></span>
+</div>
+</div>
+
+<div class="disclaimer">
+<strong>Tärkeää:</strong> Tämä on arvioitu yritysarvo perustuen annettuihin tietoihin ja vakiokertoimiin. Todellinen yritysarvo voi vaihdella markkinatilanteen, yksityiskohtaisen taloudellisen analyysin ja muiden erityistekijöiden perusteella.  
+</div>
+
+<button class="cta-button" onclick="window.location.href='https://goexit.fi'">
+Varaa Exit Keskustelu Ammattilaistemme Kanssa
+</button>
+
+<button class="btn btn-secondary" onclick="resetCalculator()" style="margin-top: 12px;">
+← Aloita Uusi Laskenta
+</button>
+</div>
+</div>
+</div>
+
+<div class="footer">
+<div class="footer-logo">
+    <img src="https://goexit.fi/wp-content/uploads/2024/01/GoExit_logo.png" alt="GoExit" style="height: 35px;">
+</div>
+<p>&copy; 2025 GoExit Finland Oy. Kaikki oikeudet pidetään.</p>
+</div>
+
+<script>
+let currentSection = 1;
+let businessModel = '';
+let formData = {};
+
+function updateProgress() {
+const totalSections = 5;
+const progress = (currentSection / totalSections) * 100;
+document.getElementById('progressBar').style.width = progress + '%';
+}
+
+function goToSection(sectionNum) {
+if (!validateCurrentSection()) {
+return;
+}
+
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+
+if (sectionNum === 3) {
+if (businessModel === 'project') {
+document.getElementById('section3-project').classList.add('active');
+} else if (businessModel === 'recurring') {
+document.getElementById('section3-recurring').classList.add('active');
+} else if (businessModel === 'automated') {
+document.getElementById('section3-automated').classList.add('active');
+}
+} else {
+document.getElementById('section' + sectionNum).classList.add('active');
+}
+
+currentSection = sectionNum;
+updateProgress();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateCurrentSection() {
+if (currentSection === 1) {
+const companyName = document.getElementById('companyName').value;
+const revenue = document.getElementById('annualRevenue').value;
+if (!companyName || !revenue || revenue <= 0) {
+alert('Täytä kaikki vaaditut kentät');
+return false;
+}
+} else if (currentSection === 2) {
+if (!businessModel) {
+alert('Valitse liiketoimintamalli');
+return false;
+}
+}
+return true;
+}
+
+function selectBusinessModel(model) {
+businessModel = model;
+document.querySelectorAll('.radio-option').forEach(opt => {
+opt.classList.remove('selected');
+});
+event.currentTarget.classList.add('selected');
+document.querySelector(`input[value="${model}"]`).checked = true;
+}
+
+document.getElementById('totalAssets').addEventListener('input', calculateNetAssets);
+document.getElementById('totalDebt').addEventListener('input', calculateNetAssets);
+
+function calculateNetAssets() {
+const assets = parseFloat(document.getElementById('totalAssets').value) || 0;
+const debt = parseFloat(document.getElementById('totalDebt').value) || 0;
+const netAssets = assets - debt;
+document.getElementById('netAssets').value = '€' + netAssets.toLocaleString('fi-FI', { maximumFractionDigits: 0 });
+}
+
+function calculateValuation() {
+const assets = parseFloat(document.getElementById('totalAssets').value);
+const debt = parseFloat(document.getElementById('totalDebt').value);
+if (isNaN(assets) || isNaN(debt)) {
+alert('Täytä kaikki vaaditut kentät');
+return;
+}
+
+const companyName = document.getElementById('companyName').value;
+const revenue = parseFloat(document.getElementById('annualRevenue').value);
+const totalAssets = parseFloat(document.getElementById('totalAssets').value);
+const totalDebt = parseFloat(document.getElementById('totalDebt').value);
+const goodwill = parseFloat(document.getElementById('goodwill').value) || 0;
+
+let multiple = 0;
+let modelName = '';
+
+if (businessModel === 'project') {
+modelName = 'Projektipohjainen';
+const repeatClients = parseFloat(document.getElementById('repeatClients').value) || 0;
+const avgProjectValue = parseFloat(document.getElementById('avgProjectValue').value) || 0;
+
+multiple = 3.0;
+
+if (repeatClients >= 70) multiple += 0.5;
+else if (repeatClients >= 50) multiple += 0.3;
+else if (repeatClients >= 30) multiple += 0.15;
+
+if (avgProjectValue >= 100000) multiple += 0.3;
+else if (avgProjectValue >= 50000) multiple += 0.15;
+
+} else if (businessModel === 'recurring') {
+modelName = 'Toistuva Liikevaihto';
+const recurringPercent = parseFloat(document.getElementById('recurringPercent').value) || 0;
+const retentionRate = parseFloat(document.getElementById('retentionRate').value) || 0;
+
+multiple = 4.0;
+
+if (recurringPercent >= 80) multiple += 1.0;
+else if (recurringPercent >= 60) multiple += 0.7;
+else if (recurringPercent >= 40) multiple += 0.4;
+
+if (retentionRate >= 90) multiple += 1.0;
+else if (retentionRate >= 80) multiple += 0.7;
+else if (retentionRate >= 70) multiple += 0.4;
+
+} else if (businessModel === 'automated') {
+modelName = 'Automatisoitu/SaaS';
+const ltvcac = parseFloat(document.getElementById('ltvcac').value) || 0;
+const subscriptionPercent = parseFloat(document.getElementById('subscriptionPercent').value) || 0;
+
+multiple = 8.0;
+
+if (ltvcac >= 5) multiple += 1.0;
+else if (ltvcac >= 4) multiple += 0.7;
+else if (ltvcac >= 3) multiple += 0.4;
+
+if (subscriptionPercent >= 90) multiple += 1.0;
+else if (subscriptionPercent >= 75) multiple += 0.7;
+else if (subscriptionPercent >= 60) multiple += 0.4;
+}
+
+const revenueValuation = revenue * multiple;
+const netAssets = totalAssets - totalDebt;
+const enterpriseValue = revenueValuation + netAssets + goodwill;
+
+document.getElementById('valuationAmount').textContent =
+'€' + enterpriseValue.toLocaleString('fi-FI', { maximumFractionDigits: 0 });
+
+document.getElementById('resultCompany').textContent = companyName;
+document.getElementById('resultRevenue').textContent =
+'€' + revenue.toLocaleString('fi-FI', { maximumFractionDigits: 0 });
+document.getElementById('resultModel').textContent = modelName;
+document.getElementById('resultMultiple').textContent = multiple.toFixed(2) + 'x';
+document.getElementById('resultRevenueVal').textContent =
+'€' + revenueValuation.toLocaleString('fi-FI', { maximumFractionDigits: 0 });
+document.getElementById('resultAssets').textContent =
+'€' + totalAssets.toLocaleString('fi-FI', { maximumFractionDigits: 0 });
+document.getElementById('resultDebt').textContent =
+'€' + totalDebt.toLocaleString('fi-FI', { maximumFractionDigits: 0 });
+document.getElementById('resultNetAssets').textContent =
+'€' + netAssets.toLocaleString('fi-FI', { maximumFractionDigits: 0 });
+document.getElementById('resultGoodwill').textContent =
+'€' + goodwill.toLocaleString('fi-FI', { maximumFractionDigits: 0 });
+document.getElementById('resultTotal').textContent =
+'€' + enterpriseValue.toLocaleString('fi-FI', { maximumFractionDigits: 0 });
+
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.getElementById('result').classList.add('show');
+document.querySelector('.progress-bar').style.display = 'none';
+
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetCalculator() {
+location.reload();
+}
+
+updateProgress();
+</script>
+</body>
+</html>
